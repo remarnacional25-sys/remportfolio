@@ -1,0 +1,513 @@
+:root {
+    --ink: #181818;
+    --paper: #f3f1eb;
+    --white: #fbfaf7;
+    --line: #cbc9c2;
+    --accent: #285cff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "DM Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-shell {
+    width: min(1240px, calc(100% - 64px));
+    height: 96px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+}
+
+nav {
+    display: flex;
+    gap: 36px;
+    font-size: 14px;
+}
+
+nav a,
+.text-link,
+footer a {
+    position: relative;
+}
+
+nav a::after,
+.text-link::after,
+footer a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
+}
+
+nav a:hover::after,
+.text-link:hover::after,
+footer a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.hero {
+    width: min(1240px, calc(100% - 64px));
+    min-height: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+    align-items: center;
+    gap: 64px;
+    border-top: 1px solid var(--line);
+}
+
+.hero-copy {
+    padding: 56px 0 72px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 40px;
+    color: #696960;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgb(40 92 255 / 10%);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    max-width: 760px;
+    margin-bottom: 32px;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(64px, 7vw, 104px);
+    font-weight: 500;
+    line-height: 0.91;
+    letter-spacing: -0.075em;
+}
+
+h1 em {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.intro {
+    max-width: 440px;
+    margin-bottom: 28px;
+    color: #55554f;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.text-link {
+    display: inline-flex;
+    gap: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.text-link::after,
+.text-link:hover::after {
+    display: none;
+}
+
+.portrait {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background: #d9d6cd;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 48%;
+    filter: saturate(0.72) contrast(0.96);
+}
+
+.portrait-label {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 9px 12px;
+    background: var(--paper);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.work,
+.about {
+    border-top: 1px solid var(--line);
+}
+
+.work {
+    width: min(1240px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 88px 0 112px;
+}
+
+.section-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
+    margin-bottom: 48px;
+}
+
+.section-heading p,
+.section-kicker,
+.contact > p {
+    color: #77776e;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+}
+
+.project-list {
+    border-top: 1px solid var(--ink);
+}
+
+.project {
+    min-height: 150px;
+    display: grid;
+    grid-template-columns: 64px 1fr 100px 48px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    transition: padding 180ms ease, background 180ms ease;
+}
+
+.project:hover {
+    padding: 0 20px;
+    background: var(--white);
+}
+
+.project-number,
+.project-meta,
+.project-type {
+    color: #77776e;
+    font-size: 12px;
+}
+
+.project-type {
+    margin-bottom: 8px;
+}
+
+.project h3 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.project a {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: color 180ms ease, background 180ms ease, border 180ms ease;
+}
+
+.project a:hover {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.about {
+    background: var(--white);
+}
+
+.about {
+    padding: 88px max(32px, calc((100% - 1240px) / 2)) 112px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 56px;
+}
+
+.about h2 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.about-copy {
+    max-width: 520px;
+}
+
+.about-copy > p {
+    color: #55554f;
+    font-size: 20px;
+    line-height: 1.65;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.skills span {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.contact {
+    min-height: 520px;
+    padding: 88px max(32px, calc((100% - 1240px) / 2)) 32px;
+    color: var(--white);
+    background: var(--ink);
+}
+
+.contact > p {
+    color: #aaa99f;
+}
+
+.contact h2 {
+    margin: 70px 0 80px;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(56px, 8vw, 104px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+}
+
+.contact h2 a {
+    color: #8fa8ff;
+    border-bottom: 3px solid #8fa8ff;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid #45453f;
+    color: #aaa99f;
+    font-size: 12px;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer div {
+    display: flex;
+    gap: 28px;
+}
+
+@media (max-width: 900px) {
+    .nav-shell,
+    .hero,
+    .work {
+        width: min(100% - 40px, 1240px);
+    }
+
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hero-copy {
+        padding: 64px 0;
+    }
+
+    .portrait {
+        height: 520px;
+        margin-bottom: 64px;
+    }
+
+    .section-heading,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        gap: 24px;
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+
+    .project {
+        grid-template-columns: 48px 1fr 64px 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-shell,
+    .hero,
+    .work {
+        width: calc(100% - 32px);
+    }
+
+    .nav-shell {
+        height: 76px;
+    }
+
+    .brand span:last-child {
+        display: none;
+    }
+
+    nav {
+        gap: 18px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: clamp(50px, 16vw, 72px);
+    }
+
+    .eyebrow {
+        margin-bottom: 28px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .portrait {
+        height: 440px;
+        margin-bottom: 32px;
+    }
+
+    .work {
+        padding: 64px 0 72px;
+    }
+
+    .project {
+        min-height: 132px;
+        grid-template-columns: 36px 1fr 48px;
+    }
+
+    .project-meta {
+        display: none;
+    }
+
+    .project h3 {
+        font-size: 20px;
+    }
+
+    .project a {
+        width: 38px;
+        height: 38px;
+    }
+
+    .about,
+    .contact {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .about {
+        padding-top: 64px;
+        padding-bottom: 72px;
+    }
+
+    .about h2 {
+        font-size: 48px;
+    }
+
+    .about-copy > p {
+        font-size: 17px;
+    }
+
+    .contact {
+        min-height: 460px;
+        padding-top: 64px;
+    }
+
+    .contact h2 {
+        margin: 64px 0;
+        font-size: 52px;
+    }
+
+    footer {
+        align-items: flex-end;
+    }
+
+    footer div {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+}
